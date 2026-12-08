@@ -1,0 +1,54 @@
+cpu-5min
+100 * (1 - avg by(instance) (
+
+  rate(node_cpu_seconds_total{mode="idle"}[5m])
+
+))
+ 
+cpu-util
+100 * (
+  1 -
+  node_memory_MemAvailable_bytes /
+  node_memory_MemTotal_bytes
+)
+
+
+Disk Space Usage (%)
+
+Shows the percentage of disk space used on the root (/) filesystem, excluding virtual/temporary mounts.
+promql
+100 * (
+  1 - (
+    node_filesystem_avail_bytes{mountpoint="/", fstype!="tmpfs"} /
+    node_filesystem_size_bytes{mountpoint="/", fstype!="tmpfs"}
+  )
+)
+
+
+Disk I/O Utilization (%)
+promql
+100 * avg by(instance) (
+  rate(node_disk_io_time_seconds_total[5m])
+)
+
+
+Swap Memory Usage (%)
+
+
+promql
+100 * (
+  1 - (
+    node_memory_SwapFree_bytes /
+    node_memory_SwapTotal_bytes
+  )
+)
+
+
+Total CPU Cores & Total RAM (Stat Panels)
+
+• CPU Core Count:
+promql
+count by(instance) (node_cpu_seconds_total{mode="idle"})
+• Total RAM (Set unit to bytes(IEC)):
+promql
+node_memory_MemTotal_bytes
