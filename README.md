@@ -11,7 +11,7 @@ Real-time Linux server monitoring stack deployed on an **AWS EC2** (Ubuntu) inst
 
 ## Architecture
 
-![Architecture](docs\images\Architecture.excalidraw.svg)
+![Architecture](docs/images/Architecture.excalidraw.svg)
 
 ## 🏗️ Monitoring Flow
 
@@ -25,7 +25,7 @@ flowchart LR
 
 ## Metrics Dashboard
 
-![Dashboard](docs\images\Linkedin-Dashbaord.jpg)
+![Dashboard](docs/images/Linkedin-Dashbaord.jpg)
 
 ---
 
