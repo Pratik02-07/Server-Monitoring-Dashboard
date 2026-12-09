@@ -1,7 +1,6 @@
 # Server Monitoring Dashboard
 
 [![AWS EC2](https://img.shields.io/badge/AWS-EC2-FF9900?style=for-the-badge&logo=amazon-aws&logoColor=white)](https://aws.amazon.com/ec2/)
-[![Ubuntu](https://img.shields.io/badge/Ubuntu-Debian%2FAPT-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://ubuntu.com/)
 [![Node Exporter](https://img.shields.io/badge/Node_Exporter-Linux_Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](https://github.com/prometheus/node_exporter)
 [![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus&logoColor=white)](https://prometheus.io/)
 [![Grafana](https://img.shields.io/badge/Grafana-Dashboard-F46800?style=for-the-badge&logo=grafana&logoColor=white)](https://grafana.com/)
@@ -10,6 +9,10 @@ Real-time Linux server monitoring stack deployed on an **AWS EC2** (Ubuntu) inst
 
 ---
 
+## Architecture
+
+![Architecture](docs\images\Architecture.excalidraw.svg)
+
 ## 🏗️ Monitoring Flow
 
 ```mermaid
@@ -17,6 +20,12 @@ flowchart LR
     EC2["AWS EC2 Linux Host (Node Exporter :9100)"] -->|"Scrapes /metrics at regular intervals"| Prom["Prometheus Server (TSDB & PromQL :9090)"]
     Prom -->|"Configured as Data Source"| Graf["Grafana Web UI (Dashboards :3000)"]
 ```
+
+---
+
+## Metrics Dashboard
+
+![Dashboard](docs\images\Linkedin-Dashbaord.jpg)
 
 ---
 
